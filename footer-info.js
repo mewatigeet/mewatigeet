@@ -12,7 +12,7 @@
 #footerInfo a{color:#b6ebd4;overflow-wrap:anywhere}#footerInfo a:hover{color:#dfbf77}
 #footerInfo button{min-width:44px;min-height:44px;padding:6px 14px;border:1px solid #82cbb1;border-radius:8px;background:#333;color:#b6ebd4;font:inherit;cursor:pointer}
 #footerInfo :focus-visible{outline:3px solid #82cbb1;outline-offset:3px}
-#footerInfoContent{padding:20px}#footerInfo .card{box-sizing:border-box;background:#333;border:1px solid #ffffff24;border-radius:22px;padding:24px;margin:0;max-width:none}
+#footerInfoContent{padding:20px}#footerInfo .info-card{display:block;box-sizing:border-box;background:#333;border:1px solid #ffffff24;border-radius:22px;padding:24px;margin:0;max-width:none}
 #footerInfo h1{font-family:Georgia,serif;color:#b6ebd4;font-weight:500;font-size:clamp(32px,7vw,60px);line-height:1.18;margin:8px 0 24px}#footerInfo p{margin:0 0 18px}#footerInfo p:last-child{margin-bottom:0}
 #footerInfo .info-credit{color:#dfbf77;padding:0 20px 20px;font-size:13px;text-align:center;margin:0}
 `;
@@ -57,6 +57,7 @@
       const card = page.querySelector('main .card');
       if (!card) throw new Error('Page content unavailable');
       card.querySelectorAll('script,iframe,object,embed').forEach(node => node.remove());
+      card.className = 'info-card';
       if (current.signal.aborted) return;
       content.replaceChildren(document.importNode(card, true));
       if (typeof window.gtag === 'function') window.gtag('event', 'footer_info_open', {info_page:url.pathname});
