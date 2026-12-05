@@ -32,8 +32,7 @@
     document.body.style.overflow = previousOverflow;
     if (previousFocus?.isConnected) previousFocus.focus({preventScroll:true});
   });
-  document.addEventListener('click', async e => {);
-  
+  document.addEventListener('click', async e => {
     const a = e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.hasAttribute('download') || a.target && a.target !== '_self') return;
     const url = new URL(a.href, location.href);
@@ -85,4 +84,3 @@
   refreshCounts();
   new MutationObserver(refreshCounts).observe(document.body, {childList:true, subtree:true, characterData:true});
 })();
-
