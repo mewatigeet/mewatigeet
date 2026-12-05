@@ -32,7 +32,8 @@
     document.body.style.overflow = previousOverflow;
     if (previousFocus?.isConnected) previousFocus.focus({preventScroll:true});
   });
-  document.addEventListener('click', async e => {
+  document.addEventListener('click', async e => {);
+  
     const a = e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.hasAttribute('download') || a.target && a.target !== '_self') return;
     const url = new URL(a.href, location.href);
@@ -66,3 +67,21 @@
     }
   }, true);
 })();
+
+/* Keep displayed catalog counts current without changing mewati-room-app.js. */
+(() => {
+  const counts = {'1349 songs':'1356 songs','1325 modern favourites':'1332 modern favourites','226 songs':'230 songs','226 Mewati songs':'230 Mewati songs','129 Mewati songs':'230 Mewati songs','38 songs':'39 songs','38 Mewati songs':'39 Mewati songs','31 songs':'32 songs','31 Mewati songs':'32 Mewati songs','22 songs':'23 songs','22 Mewati songs':'23 Mewati songs'};
+  const pattern = /\b(?:1349 songs|1325 modern favourites|226 songs|226 Mewati songs|129 Mewati songs|38 songs|38 Mewati songs|31 songs|31 Mewati songs|22 songs|22 Mewati songs)\b/g;
+  function refreshCounts() {
+    document.querySelectorAll('.stats, .spot p, .artist-chip small').forEach(el => {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        const next = node.nodeValue.replace(pattern, text => counts[text]);
+        if (next !== node.nodeValue) node.nodeValue = next;
+      }
+    });
+  }
+  refreshCounts();
+  new MutationObserver(refreshCounts).observe(document.body, {childList:true, subtree:true, characterData:true});
+})(
