@@ -84,4 +84,5 @@
   }
   refreshCounts();
   new MutationObserver(refreshCounts).observe(document.body, {childList:true, subtree:true, characterData:true});
-})(
+})();
+
